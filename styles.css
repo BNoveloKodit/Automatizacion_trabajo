@@ -1,0 +1,402 @@
+:root {
+  --bg-main: #05081a;
+  --bg-dark: #0a1030;
+  --bg-card: rgba(18, 26, 70, 0.95);
+  --accent: #8a5cff;
+  --accent2: #00e5ff;
+  --text-main: #f5f5ff;
+  --text-muted: #c3c6ff;
+  --border-soft: rgba(255, 255, 255, 0.1);
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* Global */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #19224a 0, #05081a 45%, #020310 100%);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+/* Header */
+.main-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+  background: linear-gradient(
+    to right,
+    rgba(5, 8, 26, 0.95),
+    rgba(13, 19, 55, 0.95)
+  );
+  border-bottom: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: radial-gradient(circle, var(--accent2), var(--accent));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: #05081a;
+}
+
+.logo-text {
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  font-size: 0.9rem;
+}
+
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.main-nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.main-nav a:hover {
+  color: var(--accent2);
+  border-color: var(--accent);
+  background: rgba(138, 92, 255, 0.08);
+}
+
+/* Hero */
+.hero {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1.5rem 3rem;
+}
+
+.hero-content {
+  max-width: 900px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.hero-quote {
+  font-style: italic;
+  color: var(--accent2);
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+  color: var(--text-muted);
+  max-width: 720px;
+  margin: 0 auto 1.75rem;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 0.7rem 1.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  transition: all 0.2s ease;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #05081a;
+  box-shadow: var(--shadow-soft);
+}
+
+.btn.primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 32px rgba(0, 229, 255, 0.4);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--accent2);
+  border-color: rgba(0, 229, 255, 0.6);
+}
+
+.btn.ghost:hover {
+  background: rgba(0, 229, 255, 0.09);
+}
+
+/* Sections */
+.section {
+  padding: 3rem 1.5rem;
+}
+
+.section-dark {
+  background: radial-gradient(circle at top, #151b42, #05081a);
+}
+
+.section-inner {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.section h2 {
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.section h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.3rem;
+  width: 64px;
+  height: 2px;
+  background: linear-gradient(to right, var(--accent), var(--accent2));
+}
+
+.section p {
+  margin-bottom: 0.85rem;
+  color: var(--text-muted);
+}
+
+.section-intro {
+  margin-bottom: 1.5rem;
+}
+
+/* Cards / grid */
+.definition-grid {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 720px) {
+  .definition-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.card {
+  background: var(--bg-card);
+  border-radius: 1rem;
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+  padding: 1.25rem 1.3rem;
+}
+
+.card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.6rem;
+}
+
+.card ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.card li {
+  margin-bottom: 0.4rem;
+  color: var(--text-muted);
+}
+
+/* Slider */
+.slider {
+  margin-top: 2rem;
+  background: rgba(3, 6, 35, 0.9);
+  border-radius: 1.25rem;
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  box-shadow: var(--shadow-soft);
+  padding: 1.5rem 1.25rem 1.75rem;
+}
+
+.slider-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.slider-btn {
+  background: transparent;
+  border: 1px solid rgba(0, 229, 255, 0.6);
+  border-radius: 999px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent2);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.slider-btn:hover {
+  background: rgba(0, 229, 255, 0.12);
+}
+
+.slider-dots {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.slider-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.slider-dot.active {
+  background: var(--accent2);
+  border-color: var(--accent2);
+  width: 18px;
+}
+
+.slides {
+  position: relative;
+  min-height: 220px;
+}
+
+.slide {
+  display: none;
+  animation: fadeIn 0.35s ease-out;
+}
+
+.slide.active {
+  display: block;
+}
+
+.slide h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.6rem;
+}
+
+.slide ul {
+  margin-left: 1.1rem;
+  margin-bottom: 0.6rem;
+}
+
+.slide-example-title {
+  margin-top: 0.6rem;
+  font-weight: 600;
+  color: var(--accent2);
+}
+
+.examples-list li {
+  margin-bottom: 0.35rem;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Footer */
+.site-footer {
+  text-align: center;
+  padding: 1.5rem 1rem 2rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-soft);
+  background: #030515;
+}
+
+/* Responsivo */
+@media (max-width: 640px) {
+  .hero {
+    padding-top: 5rem;
+  }
+
+  .main-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .main-nav {
+    justify-content: flex-start;
+  }
+}
+
+/* Fondo completo para el section #inicio */
+.hero-bg {
+  position: relative;
+  background: url("https://thelogisticsworld.com/wp-content/uploads/2021/08/ingeniero-da-ordene-a-brazo-robotico.jpg") 
+              center/cover no-repeat;
+  min-height: 80vh;
+  padding: 5rem 1.5rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0; /* Puedes poner 1rem si quieres bordes */
+  overflow: hidden;
+}
+
+/* Overlay para no perder el texto con la imagen */
+.hero-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 8, 26, 0.78); /* oscurecimiento para contraste */
+  backdrop-filter: blur(2px);
+  z-index: 1;
+}
+
+/* Todo el contenido del hero debe ir arriba del overlay */
+.hero-bg .hero-content {
+  position: relative;
+  z-index: 2;
+}
+
